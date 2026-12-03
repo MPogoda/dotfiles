@@ -39,8 +39,9 @@ mouse-hide-while-typing = true
 minimum-contrast = 1.1
 
 # Window
-window-padding-balance = true
+window-padding-balance = equal
 window-padding-color = extend
+drag-handle = never
 
 # Quick terminal
 quick-terminal-position = bottom
@@ -51,7 +52,7 @@ notify-on-command-finish-action = no-bell,notify
 notify-on-command-finish-after = 10s
 
 # Shell integration
-shell-integration-features = cursor,sudo,title
+shell-integration-features = cursor,sudo,title,ssh-env,ssh-terminfo
 
 # Custom shader
 custom-shader = cursor_blaze_no_trail.glsl
