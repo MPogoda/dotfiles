@@ -60,6 +60,10 @@ custom-shader = cursor_jump_ghost.glsl
 custom-shader = unfocused_surface_tint.glsl
 custom-shader = focused_surface_rim.glsl
 
+# macOS
+macos-titlebar-style = tabs
+macos-window-buttons = hidden
+
 # Keybinds
 keybind = global:super+escape=toggle_quick_terminal
 keybind = super+physical:zero=last_tab
