@@ -14,7 +14,7 @@ M.opts = {
     rust_analyzer = {},
     lua_ls = {},
     hls = {},
-    tsgo = {},
+    tsc = {},
     pylsp = {},
     eslint = {},
 }
