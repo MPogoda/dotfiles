@@ -57,3 +57,5 @@
     updateRefs = true
 [submodule]
     recurse = true
+[url "git@github.com:"]
+	insteadOf = https://github.com/
