@@ -1,4 +1,6 @@
-vim.keymap.set('n', '<leader>$', "<cmd>execute 'bnext<bar>bdelete' bufnr('%')<cr>", { desc = 'Close current buffer!' })
+vim.keymap.set('n', '<leader>$', function()
+    require('snacks').bufdelete()
+end, { desc = 'Close current buffer!' })
 vim.keymap.set('n', '<leader>e', '<cmd>edit!<cr>', { desc = 'R[e]load' })
 vim.keymap.set('n', '<leader>w', '<cmd>write<cr>', { desc = '[W]rite' })
 
