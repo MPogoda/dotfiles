@@ -24,6 +24,7 @@ vim.opt.grepformat = '%f:%l:%c:%m,%f:%l:%m'
 vim.opt.colorcolumn = '+1' -- show line after textwidth
 
 vim.opt.scrolloff = 3 -- context lines around cursor
+vim.opt.scrolloffpad = 1 -- keep scrolloff padding at EOF
 
 vim.opt.ignorecase = true
 vim.opt.smartcase = true
@@ -43,16 +44,17 @@ vim.opt.listchars = {
 vim.opt.showbreak = '↪'
 vim.opt.showmode = false
 vim.opt.shortmess:append('c') -- don't give ins-completion-menu messages
+vim.opt.shortmess:append('u') -- silence undo/redo messages
 
 -- focus new window after splitting
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
-vim.api.nvim_create_autocmd('TextYankPost', {
-    desc = 'Highlight on yank!',
+vim.api.nvim_create_autocmd({ 'TextYankPost', 'TextPutPost' }, {
+    desc = 'Highlight on yank and put!',
     group = vim.api.nvim_create_augroup('YankHighlight', { clear = true }),
     callback = function()
-        vim.highlight.on_yank()
+        vim.hl.hl_op()
     end,
 })
 
