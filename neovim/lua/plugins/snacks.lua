@@ -36,6 +36,7 @@ M.opts['picker'] = {
         },
     },
 }
+M.opts['quickfile'] = {}
 M.opts['scope'] = {}
 M.opts['statuscolumn'] = {}
 M.opts['terminal'] = {}
