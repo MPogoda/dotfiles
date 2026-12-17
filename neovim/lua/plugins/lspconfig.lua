@@ -4,7 +4,6 @@ local M = {
     lazy = false,
     dependencies = {
         'saghen/blink.cmp',
-        'SmiteshP/nvim-navic',
     },
 }
 
@@ -27,11 +26,6 @@ function M.config(_, opts)
     vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
         callback = function(ev)
-            local client = vim.lsp.get_client_by_id(ev.data.client_id)
-            if client and client.server_capabilities.documentSymbolProvider then
-                require('nvim-navic').attach(client, ev.buf)
-            end
-
             local map = function(key, fn, desc)
                 vim.keymap.set('n', key, fn, { desc = desc, buffer = ev.buf, noremap = true, silent = true })
             end
