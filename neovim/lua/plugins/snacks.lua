@@ -57,6 +57,14 @@ M.keys = {
         desc = 'lazygit THIS',
     },
     {
+        '<leader>go',
+        function()
+            require('snacks').gitbrowse()
+        end,
+        mode = { 'n', 'v' },
+        desc = 'Open in …',
+    },
+    {
         '<c-/>',
         function()
             require('snacks').terminal()
