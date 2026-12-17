@@ -89,6 +89,9 @@ bindkey '^f' edit-command-line                    # Ctrl+F
 eval "$(starship init zsh)"
 
 # --- Work-specific ---
+export GPG_TTY=$TTY
+[[ -n $TTY ]] && gpg-connect-agent updatestartuptty /bye >/dev/null 2>&1
+
 export BOLT_SERVER_DISABLE_COMPLETION=false
 export BOLT_SERVER_ROOT=/Users/mykhailopohoda/repos/taxify/server
 [[ "$BOLT_SERVER_DISABLE_COMPLETION" != "true" ]] && source /Users/mykhailopohoda/repos/taxify/server/tooling_scripts/completions/server_autocomplete_zsh.sh
@@ -102,3 +105,6 @@ esac
 
 # pipx
 export PATH="$PATH:/Users/mykhailopohoda/.local/bin"
+[ -f tokens.env ] && source tokens.env
+
+export JAVA_HOME="$(/usr/libexec/java_home -v 21)" ANDROID_HOME=/opt/homebrew/share/android-commandlinetools

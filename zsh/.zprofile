@@ -60,8 +60,8 @@ if [[ -z "$LESSOPEN" ]] && (( $#commands[(i)lesspipe(|.sh)] )); then
 fi
 
 # SSH Agent via GPG
-SSH_AUTH_SOCK=$(gpg-connect-agent 'getinfo ssh_socket_name' /bye | grep '^D' | cut -d' ' -f2)
-[ -S "$SSH_AUTH_SOCK" ] && export SSH_AUTH_SOCK
+gpgconf --launch gpg-agent
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
 
 autoload -U +X bashcompinit && bashcompinit
 
