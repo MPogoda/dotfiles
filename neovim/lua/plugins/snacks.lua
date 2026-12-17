@@ -4,7 +4,7 @@ local M = {
     lazy = false,
     ---@class snacks.Config
     opts = {},
-    dependencies = { 'echasnovski/mini.icons' },
+    dependencies = { 'nvim-mini/mini.icons' },
 }
 
 M.opts['bigfile'] = {}

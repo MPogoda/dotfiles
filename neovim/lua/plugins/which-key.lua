@@ -1,7 +1,7 @@
 return {
     'folke/which-key.nvim',
     event = 'VimEnter',
-    dependencies = { 'echasnovski/mini.icons' },
+    dependencies = { 'nvim-mini/mini.icons' },
     config = function()
         local wk = require('which-key')
         wk.setup({ preset = 'modern' })
