@@ -23,11 +23,6 @@ function M.config(_, opts)
     vim.diagnostic.config({
         severity_sort = true,
     })
-    vim.lsp.handlers['workspace/diagnostic/refresh'] = function(_, _, ctx)
-        local ns = vim.lsp.diagnostic.get_namespace(ctx.client_id)
-        pcall(vim.diagnostic.reset, ns)
-        return true
-    end
 
     vim.api.nvim_create_autocmd('LspAttach', {
         group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
